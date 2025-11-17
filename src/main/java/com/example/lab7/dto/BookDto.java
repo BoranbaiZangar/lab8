@@ -2,6 +2,7 @@ package com.example.lab7.dto;
 
 import jakarta.validation.constraints.*;
 import lombok.*;
+import java.util.List;
 
 @Data
 @NoArgsConstructor
@@ -18,9 +19,10 @@ public class BookDto {
     @NotBlank(message = "Название обязательно")
     private String title;
 
-    @NotBlank(message = "Автор обязателен")
-    private String author;
-
-    @Min(value = 1440, message = "Год не может быть раньше 1440")
     private Integer yearPublished;
+
+    @NotNull(message = "Автор обязателен")
+    private AuthorDto author;
+
+    private List<GenreDto> genres;
 }
